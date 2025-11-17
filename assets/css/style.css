@@ -1,0 +1,374 @@
+/* Variáveis e Reset */
+:root {
+    --color-primary: #2C8B80;      /* Verde esmeralda médio - cor principal */
+    --color-primary-dark: #1A5F57;  /* Verde escuro para hover */
+    --color-primary-light: #7FC8BE; /* Verde claro para destaques */
+    --color-secondary: #F5F9F8;     /* Verde bem claro quase branco */
+    --color-text: #2D3436;         /* Cinza escuro para texto */
+    --color-text-light: #636E72;   /* Cinza médio para textos secundários */
+    --color-white: #FFFFFF;        /* Branco puro */
+    --color-error: #E17055;        /* Vermelho suave para erros */
+    --color-success: #00B894;      /* Verde sucesso */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Tipografia Base */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-secondary);
+}
+
+/* Layout Principal */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Header e Navegação */
+header {
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--color-primary);
+    background-color: var(--color-secondary);
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+/* Containers e Títulos */
+.container {
+    padding: 2rem;
+    background-color: var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+h1 {
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+h2, h3 {
+    color: var(--color-primary-dark);
+    margin-bottom: 1rem;
+}
+
+/* Botões */
+.btn, button, [type="submit"] {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Link estilo para edição (nome da espécie) */
+.link-edit {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+.link-edit:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.btn:hover, button:hover, [type="submit"]:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Formulários */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+label {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+/* Cards de Animais */
+.animais-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.animal-card {
+    flex: 0 1 calc(33.333% - 1.34rem);
+    min-width: 300px;
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease;
+}
+
+.animal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.animal-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.animal-card-content {
+    padding: 1.5rem;
+}
+
+.animal-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.animal-card p {
+    color: var(--color-text-light);
+}
+
+/* Table styles */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+}
+.table thead th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #eee;
+    background: linear-gradient(180deg, var(--color-secondary), var(--color-white));
+    color: var(--color-primary-dark);
+}
+.table tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #f4f4f4;
+    color: var(--color-text-light);
+}
+
+/* Botão de ação secundária/perigo */
+.btn-danger {
+    background-color: transparent;
+    color: var(--color-error);
+    border: 1px solid rgba(225, 112, 85, 0.15);
+    padding: 0.5rem 0.75rem;
+}
+.btn-danger:hover {
+    background-color: rgba(225,112,85,0.06);
+}
+
+/* Lista de Espécies */
+.especies-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.especie-card {
+    background: var(--color-white);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Utilitários */
+.text-center { text-align: center; }
+.mt-2 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 2rem; }
+
+/* Botão de perigo (remover) */
+.btn-danger {
+    background-color: #E74C3C;
+    color: var(--color-white);
+}
+.btn-danger:hover {
+    background-color: #C0392B;
+}
+
+/* Tabelas simples */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+.table thead th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+.table tbody td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #eee;
+}
+
+/* Link do nome do animal (edição) */
+.animal-edit {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+.animal-edit:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* Mensagens de Feedback */
+.message {
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+}
+
+.message.error {
+    background-color: #FFE0DA;
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+.message.success {
+    background-color: #D4F5E9;
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.search-bar input[type="text"] {
+    flex: 1;
+    max-width: 400px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .container {
+        padding: 1rem;
+    }
+    
+    .animal-card,
+    .especie-card {
+        flex: 0 1 calc(50% - 1rem);
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 1rem;
+    }
+    
+    .animal-card,
+    .especie-card {
+        flex: 0 1 100%;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}
